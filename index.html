@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clase: Transiciones y Animaciones CSS</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/practice.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">CSS Motion Lab</p>
+      <h1>Transiciones y Animaciones CSS</h1>
+      <p class="lead">
+        Una clase práctica con ejemplos clásicos, variantes avanzadas y desafíos para animar en vivo.
+      </p>
+    </div>
+
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="#transiciones">Transiciones</a>
+      <a href="#animaciones">Animaciones</a>
+      <a href="#avanzado">Avanzado</a>
+      <a href="#practica">Práctica</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro card">
+      <h2>Objetivos de la clase</h2>
+      <div class="grid three">
+        <article>
+          <h3>1. Entender transiciones</h3>
+          <p>Aplicar cambios suaves entre estados: hover, focus, active y clases dinámicas.</p>
+        </article>
+        <article>
+          <h3>2. Entender animaciones</h3>
+          <p>Crear movimiento con <code>@keyframes</code>, duración, delay, dirección e iteraciones.</p>
+        </article>
+        <article>
+          <h3>3. Practicar con desafíos</h3>
+          <p>Resolver ejercicios visuales modificando CSS durante la clase.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="transiciones" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Parte 1</p>
+        <h2>Transiciones clásicas</h2>
+        <p>Pasar de un estado a otro con suavidad. Probá pasar el mouse o enfocar con teclado.</p>
+      </div>
+
+      <div class="example-grid">
+        <article class="example-card">
+          <h3>Color y fondo</h3>
+          <button class="demo-button demo-color">Hover me</button>
+          <pre><code>.demo-color {
+  transition: background .25s ease, color .25s ease;
+}</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Escala</h3>
+          <div class="stage small">
+            <div class="box transition-scale">scale</div>
+          </div>
+          <pre><code>transform: scale(1.12);
+transition: transform .25s ease;</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Rotación</h3>
+          <div class="stage small">
+            <div class="box transition-rotate">rotate</div>
+          </div>
+          <pre><code>transform: rotate(12deg);
+transition: transform .3s ease;</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Sombras</h3>
+          <div class="stage small">
+            <div class="box transition-shadow">shadow</div>
+          </div>
+          <pre><code>box-shadow: 0 20px 40px rgb(0 0 0 / .25);</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Borde redondeado</h3>
+          <div class="stage small">
+            <div class="box transition-radius">radius</div>
+          </div>
+          <pre><code>border-radius: 999px;
+transition: border-radius .35s ease;</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Movimiento con transform</h3>
+          <div class="stage small">
+            <div class="box transition-move">move</div>
+          </div>
+          <pre><code>transform: translateX(72px);
+transition: transform .35s ease;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="timing" class="section card">
+      <div class="section-heading compact">
+        <p class="eyebrow">Parte 2</p>
+        <h2>Timing functions</h2>
+        <p>La misma distancia puede sentirse distinta según la curva de aceleración.</p>
+      </div>
+
+      <div class="timing-controls" aria-label="Controles de timing">
+        <button class="demo-button" data-run-timing>Reproducir</button>
+      </div>
+
+      <div class="timing-list">
+        <div class="timing-row">
+          <span>linear</span>
+          <div class="track"><div class="dot timing-linear"></div></div>
+        </div>
+        <div class="timing-row">
+          <span>ease</span>
+          <div class="track"><div class="dot timing-ease"></div></div>
+        </div>
+        <div class="timing-row">
+          <span>ease-in</span>
+          <div class="track"><div class="dot timing-ease-in"></div></div>
+        </div>
+        <div class="timing-row">
+          <span>ease-out</span>
+          <div class="track"><div class="dot timing-ease-out"></div></div>
+        </div>
+        <div class="timing-row">
+          <span>cubic-bezier</span>
+          <div class="track"><div class="dot timing-bezier"></div></div>
+        </div>
+        <div class="timing-row">
+          <span>steps</span>
+          <div class="track"><div class="dot timing-steps"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="animaciones" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Parte 3</p>
+        <h2>Animaciones con keyframes</h2>
+        <p>Estos ejemplos usan <code>@keyframes</code>. El botón permite reiniciar las animaciones.</p>
+        <button class="demo-button" data-restart-animations>Reiniciar animaciones</button>
+      </div>
+
+      <div class="example-grid animations-playground">
+        <article class="example-card">
+          <h3>Pulse</h3>
+          <div class="stage small"><div class="circle anim-pulse"></div></div>
+          <pre><code>@keyframes pulse {
+  50% { transform: scale(1.2); }
+}</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Bounce</h3>
+          <div class="stage small"><div class="ball anim-bounce"></div></div>
+          <pre><code>@keyframes bounce {
+  50% { transform: translateY(-70px); }
+}</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Shake</h3>
+          <div class="stage small"><div class="box anim-shake">shake</div></div>
+          <pre><code>animation: shake .55s ease-in-out infinite;</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Spin</h3>
+          <div class="stage small"><div class="spinner anim-spin"></div></div>
+          <pre><code>to { transform: rotate(360deg); }</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Fade in up</h3>
+          <div class="stage small"><div class="box anim-fade-up">fade</div></div>
+          <pre><code>opacity: 0;
+transform: translateY(24px);</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Wiggle</h3>
+          <div class="stage small"><div class="box anim-wiggle">wiggle</div></div>
+          <pre><code>rotate(-8deg) → rotate(8deg)</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Flip</h3>
+          <div class="stage small perspective"><div class="card-3d anim-flip">flip</div></div>
+          <pre><code>transform: rotateY(180deg);</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Loader dots</h3>
+          <div class="stage small center">
+            <div class="loader-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <pre><code>animation-delay escalonado</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="avanzado" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Parte 4</p>
+        <h2>Ejemplos más avanzados</h2>
+        <p>Patrones útiles para interfaces: reveal, stagger, card 3D, skeleton, path simple y scroll.</p>
+      </div>
+
+      <div class="advanced-grid">
+        <article class="example-card wide">
+          <h3>Stagger / aparición escalonada</h3>
+          <div class="stagger-demo" data-stagger-demo>
+            <span style="--i:0">HTML</span>
+            <span style="--i:1">CSS</span>
+            <span style="--i:2">JS</span>
+            <span style="--i:3">UX</span>
+            <span style="--i:4">Motion</span>
+          </div>
+          <button class="demo-button" data-run-stagger>Reproducir stagger</button>
+          <pre><code>animation-delay: calc(var(--i) * 120ms);</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Reveal con máscara</h3>
+          <div class="stage small center">
+            <div class="reveal-card">Contenido revelado</div>
+          </div>
+          <pre><code>clip-path: inset(0 100% 0 0);</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Skeleton loading</h3>
+          <div class="skeleton-card">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <pre><code>background-position animado</code></pre>
+        </article>
+
+        <article class="example-card">
+          <h3>Card 3D hover</h3>
+          <div class="tilt-card" data-tilt-card>
+            <strong>Hover 3D</strong>
+            <small>usa rotateX / rotateY</small>
+          </div>
+          <pre><code>transform-style: preserve-3d;</code></pre>
+        </article>
+
+        <article class="example-card wide">
+          <h3>Objeto siguiendo una ruta simple</h3>
+          <div class="path-stage">
+            <div class="path-object"></div>
+          </div>
+          <pre><code>translate → translate → translate</code></pre>
+        </article>
+
+        <article class="example-card wide">
+          <h3>Scroll reveal con IntersectionObserver</h3>
+          <p>Hacé scroll hasta esta zona: las tarjetas aparecen cuando entran en pantalla.</p>
+          <div class="scroll-reveal-list">
+            <div class="scroll-card reveal-on-scroll">Elemento 1</div>
+            <div class="scroll-card reveal-on-scroll">Elemento 2</div>
+            <div class="scroll-card reveal-on-scroll">Elemento 3</div>
+          </div>
+          <pre><code>observer.observe(element)</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="playground" class="section card">
+      <div class="section-heading compact">
+        <p class="eyebrow">Laboratorio</p>
+        <h2>Probador de transición</h2>
+        <p>Modificá duración, delay, easing y transformación para ver cómo cambia la sensación.</p>
+      </div>
+
+      <div class="controls">
+        <label>
+          Duración
+          <input type="range" min="100" max="2000" value="400" step="50" data-control="duration" />
+          <output data-output="duration">400ms</output>
+        </label>
+
+        <label>
+          Delay
+          <input type="range" min="0" max="1000" value="0" step="50" data-control="delay" />
+          <output data-output="delay">0ms</output>
+        </label>
+
+        <label>
+          Easing
+          <select data-control="easing">
+            <option value="ease">ease</option>
+            <option value="linear">linear</option>
+            <option value="ease-in">ease-in</option>
+            <option value="ease-out">ease-out</option>
+            <option value="cubic-bezier(.2,.8,.2,1)">cubic-bezier</option>
+            <option value="steps(5)">steps(5)</option>
+          </select>
+        </label>
+
+        <label>
+          Transformación
+          <select data-control="transform">
+            <option value="translateX(180px)">translateX</option>
+            <option value="scale(1.5)">scale</option>
+            <option value="rotate(180deg)">rotate</option>
+            <option value="skewX(18deg)">skew</option>
+            <option value="translateX(180px) rotate(180deg) scale(1.2)">combo</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="stage playground-stage">
+        <div class="playground-object" data-playground-object>CSS</div>
+      </div>
+      <button class="demo-button" data-toggle-playground>Alternar estado</button>
+    </section>
+
+    <section id="practica" class="section practice-section">
+      <div class="section-heading">
+        <p class="eyebrow">Parte 5</p>
+        <h2>Práctica: desafíos para resolver en clase</h2>
+        <p>
+          Cada bloque tiene un objetivo. Las clases preparadas están en <code>css/practice.css</code>.
+          La idea es editar las reglas marcadas como <strong>TODO</strong>.
+        </p>
+      </div>
+
+      <div class="practice-grid">
+        <article class="practice-card">
+          <div>
+            <p class="challenge-label">Desafío 1</p>
+            <h3>Botón premium</h3>
+            <p>Objetivo: al hacer hover, debe subir, brillar y sentirse más “clickeable”.</p>
+          </div>
+          <button class="practice-button challenge-1">Comprar ahora</button>
+        </article>
+
+        <article class="practice-card">
+          <div>
+            <p class="challenge-label">Desafío 2</p>
+            <h3>Notificación entrante</h3>
+            <p>Objetivo: crear una entrada desde abajo con fade y pequeño rebote final.</p>
+          </div>
+          <div class="notification challenge-2">Nuevo mensaje recibido</div>
+        </article>
+
+        <article class="practice-card">
+          <div>
+            <p class="challenge-label">Desafío 3</p>
+            <h3>Loader de carga</h3>
+            <p>Objetivo: animar las barras para que parezcan una ecualización.</p>
+          </div>
+          <div class="bars challenge-3">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </article>
+
+        <article class="practice-card">
+          <div>
+            <p class="challenge-label">Desafío 4</p>
+            <h3>Tarjeta revelada</h3>
+            <p>Objetivo: revelar contenido con escala, opacidad y delay entre elementos.</p>
+          </div>
+          <div class="profile-card challenge-4">
+            <div class="avatar"></div>
+            <strong>Ana Frontend</strong>
+            <small>CSS Motion Designer</small>
+          </div>
+        </article>
+
+        <article class="practice-card">
+          <div>
+            <p class="challenge-label">Desafío 5</p>
+            <h3>Objeto que esquiva</h3>
+            <p>Objetivo: mover el objeto por 4 puntos usando keyframes.</p>
+          </div>
+          <div class="mini-arena">
+            <div class="runner challenge-5"></div>
+          </div>
+        </article>
+
+        <article class="practice-card">
+          <div>
+            <p class="challenge-label">Desafío 6</p>
+            <h3>Modal suave</h3>
+            <p>Objetivo: al activar, el overlay debe aparecer y el modal debe entrar con escala.</p>
+          </div>
+          <button class="demo-button" data-open-modal>Abrir modal</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-shell" data-modal aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-box challenge-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+      <h2 id="modal-title">Modal animado</h2>
+      <p>Este desafío está preparado para practicar entrada, salida, opacidad y escala.</p>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <p>Proyecto modular para clase. Editá CSS y JS sin miedo: todo está separado por secciones.</p>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
